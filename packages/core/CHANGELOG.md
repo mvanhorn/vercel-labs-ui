@@ -1,5 +1,33 @@
 # @ui-sdk/core
 
+## 0.1.0-beta.19
+
+### Patch Changes
+
+- 3bf9eef: A component an agent reads while it's hidden, like one in a closed tab panel, keeps the name it had when one of its parts named it. Replaced while hidden, the fresh one takes back its ref and leaves no nameless copy off the page.
+- 3c7c0df: The agent leaves out a component's items that a person can't reach, like ones in a `hidden` ancestor or under `display: none`, the way it leaves out such a component. `snapshot`, `query` and a step by an item's text no longer offer them. Items in a list's own closed content are still read, since opening the list shows them.
+- 3c6a682: When an agent opens a closed list for a moment to read its items, like a Select it sets by label, focus stays where the person has it. The list no longer takes focus as it opens, sends it to the trigger as it closes, or makes the page inert while it's open.
+- 357fa1c: An agent's snapshot names a list's items on the page by the labels its data gives, like an `items` function's, so a label copied from the snapshot is one `act` takes.
+- 0d77e53: The agent lists a closed popup's triggers in page order, the same in every framework.
+- 11fa2b8: `loadMore()` after a page failed or was cancelled now asks for that page again, instead of skipping it.
+- db8f09f: A popup whose first focusable element is in a roving group, like a color picker's presets, focuses the item that holds the group's tab stop: the selected preset, or the first when none is selected. It used to take the first item while a framework was still rendering the stop's new place.
+- 13a20b7: A Date Input or Time Input that a user changes, by typing, stepping or pasting, fires native `input` and `change` events on its form, like Select and Number Input do. A form reset fires none.
+- 85e9e8c: A field around a plain control lets go of a control that a field nested later takes, and takes back the label, description and name it wrote on it. In WebKit, the two fields no longer write the control's description back and forth without end.
+- 85b8ff8: A field nested in another keeps its label, description, control and `required` when its element keeps a `data-slot` of its own, like an element it takes with `as-child`. The outer field no longer takes the nested field's control.
+- 3c9f2ae: An image cropper starts its first image's crop at `defaultCrop` even when the default arrives after the cropper is made, like the web property set on a `<ui-image-cropper>` already in the page. `defaultCrop` is now on the element's type.
+- 7d85ff4: A press on a button inside an input group that removes the button, like a file's remove button, no longer moves focus to the group's field.
+- 097df87: A press on a native label written inside a range slider, like a Field's label with `as-child`, focuses the first thumb.
+- 2d5c7c3: An arrow key or Page Up and Page Down on a disabled option at the end of a listbox that doesn't loop now stays on it, instead of moving to and selecting the option before it.
+- f8f3301: A Menu radio group without a `name` keeps the person's choice after the menu closes and its content unmounts. It's kept by the group's place among the menu's unnamed radio groups, so give a group that's shown only some of the time a `name`.
+- cc6d49e: A press on a native `<label>` for a control that takes no focus itself, like a web color picker, focuses into it the way a field's own label does: its input, or its area's thumb.
+- a07c1cc: A popup's `setOpen(open)` does nothing when the popup already is, or is changing to, that state, as its docs say. A view that writes `open` back from `openchange`, like a web component's `open` property, no longer reopens the popup and moves focus. So `setOpen(true)` on a popup that opened on hover no longer keeps it open once the pointer leaves; `open()` still does.
+- a404878: A React Date Picker input whose date the app set reports `null` when it's cleared. Its text no longer changes behind React's back, and every Date Picker input writes its text again after a form reset.
+- bceabfe: A Number Input that starts empty reports `null` when it's cleared after a step, instead of keeping the stepped value while the field shows nothing.
+- fc57235: Holding a key no longer runs an older `repeat: true` shortcut that a newer one on the same keys replaced.
+- ac251ff: A shortcut for a symbol, like `"?"`, now runs when the layout needs Shift to type it, like Shift+/ on a US keyboard.
+- 4d5171e: `createStickToBottom` keeps following when a field or a widget inside the scroller uses an arrow, Home or Page Up key, like the caret moving up in an input. A key that scrolls the scroller still lets go.
+- ce26b93: `createStickToBottom`'s `prepend()` keeps the view in place when it's called right after older rows went in above, instead of jumping it by their height. Rows added above keep their place without it, and the docs no longer ask for it.
+
 ## 0.1.0-beta.18
 
 ### Patch Changes
