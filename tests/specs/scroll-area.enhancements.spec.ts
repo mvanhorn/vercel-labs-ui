@@ -75,7 +75,10 @@ test.describe("keyboard", { tag: "@enhancement" }, () => {
   test("a viewport with focusable content is no tab stop: Tab goes to the content", async ({
     page,
   }) => {
-    await expect(viewport(page, gallery.label)).not.toHaveAttribute("tabindex")
+    await expect(viewport(page, gallery.label)).toHaveAttribute(
+      "tabindex",
+      "-1"
+    )
   })
 })
 

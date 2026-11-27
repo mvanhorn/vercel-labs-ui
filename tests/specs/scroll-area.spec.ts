@@ -295,11 +295,29 @@ test.describe("keyboard", () => {
     }).toPass()
   })
 
-  test("a viewport that doesn't scroll is no tab stop", async ({ page }) => {
-    await expect(viewport(page, short.label)).not.toHaveAttribute(
-      "tabindex",
-      "0"
-    )
+  test("Tab skips subpixel overflow until the viewport can scroll", async ({
+    page,
+    tab,
+  }) => {
+    const region = viewport(page, short.label)
+    const before = page.getByRole("link", { name: "Artwork 36", exact: true })
+    for (const overflow of [0.3, 1]) {
+      await region.evaluate((el, extra) => {
+        const content = el.querySelector<HTMLElement>(".scroll-area-item")!
+        content.parentElement!.style.height = `${el.clientHeight + extra}px`
+      }, overflow)
+      await expect(region).toHaveAttribute(
+        "tabindex",
+        overflow < 1 ? "-1" : "0"
+      )
+      await before.focus()
+      await tab()
+      if (overflow < 1) {
+        await expect(region).not.toBeFocused()
+      } else {
+        await expect(region).toBeFocused()
+      }
+    }
   })
 
   test("focusing content scrolls it into view", async ({ page }) => {
